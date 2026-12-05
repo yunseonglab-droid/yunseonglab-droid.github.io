@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#f5faff">
+  <meta name="description" content="엄윤성 · 사진과 영상. 포트폴리오 및 촬영 문의.">
+  <meta property="og:title" content="Um Yunseong — Photography & Film">
+  <meta property="og:description" content="포트폴리오 및 촬영 문의">
+  <title>Um Yunseong — Photography &amp; Film</title>
+  <style>
+    :root {
+      color-scheme: only light;
+      font-family: "Helvetica Neue", Helvetica, Arial, "Apple SD Gothic Neo", sans-serif;
+      color: #405d70;
+      background: #fff;
+      -webkit-text-size-adjust: 100%;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      min-height: 100svh;
+      background: linear-gradient(160deg, #f5faff 0%, #fff 55%);
+    }
+    main {
+      width: min(38rem, calc(100% - 3.5rem));
+      margin: 0 auto;
+      padding: clamp(3rem, 32svh, 20rem) 0 3rem;
+    }
+    header { padding-bottom: clamp(2rem, 5vw, 3.25rem); }
+    h1 {
+      font-size: clamp(2.8rem, 9vw, 5.5rem);
+      font-weight: 300;
+      color: #587d99;
+      letter-spacing: -.05em;
+      line-height: 1.12;
+      margin: 0 0 .5rem -.045em;
+    }
+    header p { margin: 0; font-size: clamp(1rem, 2.4vw, 1.2rem); letter-spacing: -.015em; color: #566e7e; }
+    .name-window { display: block; overflow: hidden; padding-bottom: .04em; }
+    .name { display: block; }
+    .actions { position: relative; border-top: 1px solid #cddfe9; }
+    summary, .portfolio, .save, .share { cursor: pointer; min-height: 48px; display: inline-flex; align-items: center; }
+    summary, .portfolio { font-size: 1rem; letter-spacing: -.025em; }
+    summary { list-style: none; gap: .6rem; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: #566e7e; font-size: 1.05rem; font-weight: 400; }
+    details[open] summary::after { content: '−'; }
+    .portfolio { position: absolute; right: 0; top: 0; }
+    a { color: inherit; text-decoration: none; }
+    a:hover, button:hover, summary:hover { text-decoration: underline; text-underline-offset: .24em; }
+    :focus-visible { outline: 2px solid #46799d; outline-offset: 3px; }
+    .contact { padding: 1.25rem 0 0; }
+    .contact p { margin: 0; }
+    .contact p a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.2rem, 4vw, 1.55rem); letter-spacing: -.035em; }
+    .tools { display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; }
+    button, input { font: inherit; }
+    button { border: 0; background: transparent; padding: 0; color: inherit; }
+    .save, .share { font-size: .925rem; color: #566e7e; }
+    [hidden] { display: none !important; }
+    .status { font-size: .875rem; color: #566e7e; }
+    .status:empty { display: none; }
+    .copy { width: 100%; margin: .5rem 0; padding: .5rem; }
+    @media (max-height: 530px) { main { padding-top: 2.5rem; } }
+    @media (prefers-reduced-motion: no-preference) {
+      .name { animation: enter .65s cubic-bezier(.2,.75,.25,1) both; }
+      header p, .actions { animation: appear .48s .15s ease-out backwards; }
+      details[open] .contact { animation: appear .25s ease-out both; }
+      @keyframes enter { from { transform: translateY(92%); } to { transform: translateY(0); } }
+      @keyframes appear { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header lang="en">
+      <h1><span class="name-window"><span class="name">Um Yunseong</span></span></h1>
+      <p>Photography &amp; Film</p>
+    </header>
+    <div class="actions">
+      <details id="contact">
+        <summary>연락처</summary>
+        <div class="contact">
+          <p><a href="tel:+821024890865" aria-label="전화 010-2489-0865">010-2489-0865</a></p>
+          <p><a href="https://www.instagram.com/um_yun_s04/" aria-label="인스타그램 @um_yun_s04">@um_yun_s04</a></p>
+          <div class="tools">
+            <a class="save" href="data:text/vcard;charset=utf-8,BEGIN%3AVCARD%0D%0AVERSION%3A3.0%0D%0AN%3AUm%3BYunseong%3B%3B%3B%0D%0AFN%3AUm%20Yunseong%0D%0ATITLE%3APhotography%20%26%20Film%0D%0ATEL%3BTYPE%3DCELL%3A%2B821024890865%0D%0AURL%3Ahttps%3A%2F%2Fyunseong.myportfolio.com%2F%0D%0AX-SOCIALPROFILE%3Btype%3Dinstagram%3Ahttps%3A%2F%2Fwww.instagram.com%2Fum_yun_s04%2F%0D%0AEND%3AVCARD%0D%0A" download="Um-Yunseong.vcf">연락처 저장</a>
+            <button type="button" id="share" class="share" hidden>명함 공유</button>
+          </div>
+          <input class="copy" id="copy" aria-label="복사할 명함 주소" readonly hidden>
+          <p class="status" role="status" id="status"></p>
+        </div>
+      </details>
+      <a class="portfolio" href="https://yunseong.myportfolio.com/">포트폴리오</a>
+    </div>
+  </main>
+  <script>
+    const share = document.getElementById('share');
+    const copy = document.getElementById('copy');
+    const status = document.getElementById('status');
+    const contact = document.getElementById('contact');
+    const url = new URL(location.href);
+    url.search = '';
+    url.hash = '';
+    share.hidden = !['https:', 'http:'].includes(url.protocol);
+    share.addEventListener('click', async () => {
+      if (navigator.share) {
+        try {
+          await navigator.share({title: document.title, url: url.href});
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      try {
+        await navigator.clipboard.writeText(url.href);
+        status.textContent = '명함 링크를 복사했어요.';
+      } catch {
+        copy.value = url.href;
+        copy.hidden = false;
+        copy.focus();
+        copy.select();
+      }
+    });
+    contact.addEventListener('toggle', () => {
+      if (!contact.open) {
+        copy.hidden = true;
+        status.textContent = '';
+      }
+    });
+  </script>
+</body>
+</html>
